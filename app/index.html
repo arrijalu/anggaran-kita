@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anggaran Kita — anggaran rumah tangga</title>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/cards.css">
+</head>
+<body>
+<div class="bungkus">
+
+  <header class="kepala">
+    <div class="merek">
+      <span class="merek-tanda" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10 12 3l8 7"></path>
+          <path d="M6 10v10h12V10"></path>
+          <path d="M10 20v-5h4v5"></path>
+        </svg>
+      </span>
+      <span class="merek-teks">Anggaran Kita</span>
+    </div>
+    <p class="kepala-sub">Uang rumah tangga, dibuat sederhana.</p>
+  </header>
+
+  <nav class="tab-bar" aria-label="Bagian">
+    <a href="#tab-ringkasan" data-tab="ringkasan">Ringkasan</a>
+    <a href="#tab-kalkulator" data-tab="kalkulator">Kalkulator</a>
+    <a href="#tab-pengeluaran" data-tab="pengeluaran">Pengeluaran</a>
+    <a href="#tab-tabungan" data-tab="tabungan">Tabungan</a>
+    <a href="#tab-tagihan" data-tab="tagihan">Tagihan</a>
+  </nav>
+
+  <main>
+    <!-- ============ RINGKASAN ============ -->
+    <section id="tab-ringkasan" class="tab-panel">
+      <div class="hero">
+        <p class="hero-label">Sisa uang bulan ini</p>
+        <strong id="sisa-hero" class="hero-angka">Rp 0</strong>
+        <p class="hero-catatan" id="hero-catatan">Menghitung…</p>
+      </div>
+
+      <div class="tiga-kartu">
+        <article class="mini-kartu">
+          <p class="mini-label">Masuk</p>
+          <strong id="masuk" class="mini-angka hijau">Rp 0</strong>
+        </article>
+        <article class="mini-kartu">
+          <p class="mini-label">Keluar</p>
+          <strong id="keluar" class="mini-angka">Rp 0</strong>
+        </article>
+        <article class="mini-kartu">
+          <p class="mini-label">Ditabung</p>
+          <strong id="ditabung" class="mini-angka indigo">Rp 0</strong>
+        </article>
+      </div>
+
+      <div class="panel-grid">
+        <article class="kartu">
+          <h2 class="kartu-judul">Ke mana uangnya pergi</h2>
+          <div id="donat" class="donat-bungkus"></div>
+          <ul id="legenda-donat" class="legenda"></ul>
+        </article>
+
+        <article class="kartu">
+          <h2 class="kartu-judul">Tagihan terdekat</h2>
+          <ul id="tagihan-terdekat" class="daftar-tagihan-dekat"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ KALKULATOR ============ -->
+    <section id="tab-kalkulator" class="tab-panel" hidden>
+      <div class="kartu">
+        <h2 class="kartu-judul">Rencana bulanan</h2>
+        <p class="kartu-sub">Tiga langkah singkat. Angka bisa diubah kapan saja.</p>
+
+        <div class="langkah-baris" id="indikator-langkah">
+          <span class="langkah-titik aktif" data-langkah="1">1</span>
+          <span class="langkah-garis"></span>
+          <span class="langkah-titik" data-langkah="2">2</span>
+          <span class="langkah-garis"></span>
+          <span class="langkah-titik" data-langkah="3">3</span>
+        </div>
+
+        <div id="langkah-1" class="langkah-panel">
+          <h3 class="langkah-judul">1. Berapa yang masuk?</h3>
+          <label class="field">
+            <span>Gaji per bulan</span>
+            <input id="gaji" type="number" inputmode="numeric" min="0" step="50000" value="6000000" placeholder="6000000">
+          </label>
+          <label class="field">
+            <span>Tambahan / freelance</span>
+            <input id="tambahan" type="number" inputmode="numeric" min="0" step="50000" value="750000" placeholder="750000">
+          </label>
+        </div>
+
+        <div id="langkah-2" class="langkah-panel" hidden>
+          <h3 class="langkah-judul">2. Berapa rencana per kategori?</h3>
+          <p class="langkah-sub">Isi yang perlu saja. Kosongkan yang belum dipakai.</p>
+          <div class="chip-grid" id="chip-grid"></div>
+        </div>
+
+        <div id="langkah-3" class="langkah-panel" hidden>
+          <h3 class="langkah-judul">3. Hasil rencanamu</h3>
+          <div class="hasil-baris">
+            <span class="hasil-label">Total rencana</span>
+            <strong id="hasil-rencana" class="hasil-angka">Rp 0</strong>
+          </div>
+          <div class="hasil-baris besar">
+            <span class="hasil-label">Sisa</span>
+            <strong id="hasil-sisa" class="hasil-angka">Rp 0</strong>
+          </div>
+          <div class="hasil-baris">
+            <span class="hasil-label">Bagian dari pemasukan</span>
+            <strong id="hasil-bagian" class="hasil-angka">0%</strong>
+          </div>
+          <div id="verdict" class="verdict">masih aman</div>
+          <p class="kartu-sub" id="verdict-tip">Rencana ini masih punya ruang. Bagus.</p>
+        </div>
+
+        <div class="langkah-nav">
+          <button id="langkah-back" class="tombol-ghost" type="button">Kembali</button>
+          <button id="langkah-next" class="tombol" type="button">Lanjut</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PENGELUARAN ============ -->
+    <section id="tab-pengeluaran" class="tab-panel" hidden>
+      <div class="kartu">
+        <h2 class="kartu-judul">Catat pengeluaran</h2>
+        <p class="kartu-sub">Cepat saja — satu baris per pengeluaran.</p>
+
+        <div class="chip-row" id="kat-chips"></div>
+
+        <div class="catat-baris">
+          <label class="field kecil">
+            <span>Keterangan</span>
+            <input id="keterangan" type="text" placeholder="Contoh: sayur pasar" autocomplete="off">
+          </label>
+          <label class="field kecil">
+            <span>Jumlah (Rp)</span>
+            <input id="jumlah" type="number" inputmode="numeric" min="0" step="1000" placeholder="50000">
+          </label>
+          <button id="catat" class="tombol" type="button">Catat</button>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="daftar-kepala">
+          <h2 class="kartu-judul">Pengeluaran November 2026</h2>
+          <strong id="total-keluar" class="total-angka">Rp 0</strong>
+        </div>
+        <div id="daftar-entri"></div>
+      </div>
+    </section>
+
+    <!-- ============ TABUNGAN ============ -->
+    <section id="tab-tabungan" class="tab-panel" hidden>
+      <div class="kartu">
+        <h2 class="kartu-judul">Tujuan tabungan</h2>
+        <p class="kartu-sub">Sedikit demi sedikit, yang penting jalan.</p>
+
+        <div class="setor-baris">
+          <label class="field kecil">
+            <span>Setor ke tujuan pertama (Rp)</span>
+            <input id="setor" type="number" inputmode="numeric" min="0" step="50000" placeholder="300000">
+          </label>
+          <button id="setor-btn" class="tombol" type="button">Setor</button>
+        </div>
+
+        <div id="daftar-tujuan" class="tujuan-grid"></div>
+      </div>
+
+      <div class="kartu">
+        <h2 class="kartu-judul">Tambah target baru</h2>
+        <form id="form-target" class="form-target">
+          <label class="field kecil">
+            <span>Nama target</span>
+            <input id="nama-target" type="text" placeholder="Contoh: Liburan" required autocomplete="off">
+          </label>
+          <label class="field kecil">
+            <span>Jumlah (Rp)</span>
+            <input id="jumlah-target" type="number" inputmode="numeric" min="1" step="100000" placeholder="4000000" required>
+          </label>
+          <label class="field kecil">
+            <span>Tanggal target</span>
+            <input id="tanggal-target" type="date" value="2027-06-30" required>
+          </label>
+          <button id="tambah-target" class="tombol" type="submit">+ target baru</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ TAGIHAN ============ -->
+    <section id="tab-tagihan" class="tab-panel" hidden>
+      <div class="kartu">
+        <div class="daftar-kepala">
+          <h2 class="kartu-judul">Tagihan bulan ini</h2>
+          <strong id="total-tagihan" class="total-angka">Rp 0</strong>
+        </div>
+        <p class="kartu-sub">Hari ini 28 November 2026. Tandai yang sudah dibayar.</p>
+        <div id="daftar-tagihan" class="tagihan-grid"></div>
+      </div>
+
+      <div class="kartu">
+        <h2 class="kartu-judul">Aturan 50 · 30 · 20</h2>
+        <p class="kartu-sub">Pembagian sederhana dari pemasukan rumah tangga.</p>
+        <div class="aturan-grid">
+          <article class="aturan-kartu" id="kebutuhan">
+            <p class="aturan-persen">50%</p>
+            <strong class="aturan-angka">Rp 0</strong>
+            <p class="aturan-nama">Kebutuhan</p>
+            <p class="aturan-tip">Makan, transportasi, tagihan, sekolah. Ini yang wajib dulu.</p>
+          </article>
+          <article class="aturan-kartu" id="keinginan">
+            <p class="aturan-persen">30%</p>
+            <strong class="aturan-angka">Rp 0</strong>
+            <p class="aturan-nama">Keinginan</p>
+            <p class="aturan-tip">Hiburan, jajan, arisan. Boleh, asal tidak melebihi bagiannya.</p>
+          </article>
+          <article class="aturan-kartu" id="tabungan">
+            <p class="aturan-persen">20%</p>
+            <strong class="aturan-angka">Rp 0</strong>
+            <p class="aturan-nama">Tabungan</p>
+            <p class="aturan-tip">Sisihkan di awal bulan, bukan dari sisa. Ini yang bikin tenang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p>Dibuat untuk rumah tangga kecil di Surabaya. Semua data tersimpan di perangkat ini.</p>
+  </footer>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

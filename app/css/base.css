@@ -1,0 +1,220 @@
+:root {
+  --ivory: #fffdf7;
+  --ink: #1f2933;
+  --ink-soft: #5b6773;
+  --ink-faint: #8a949e;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef0ff;
+  --lime: #84cc16;
+  --lime-soft: #f1fae0;
+  --rose: #e11d48;
+  --rose-soft: #ffe9ee;
+  --line: #ece7db;
+  --kartu: #ffffff;
+  --radius: 20px;
+  --bayang: 0 2px 4px rgba(31, 41, 51, 0.03), 0 10px 26px rgba(31, 41, 51, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, li { margin: 0; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+
+.bungkus {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+/* ---------- header ---------- */
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 20px;
+}
+
+.merek {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merek-tanda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--indigo);
+  color: #fff;
+}
+
+.merek-teks {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.kepala-sub {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+/* ---------- tab bar ---------- */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--bayang);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab-bar a {
+  flex: 1 0 auto;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab-bar a:hover { background: var(--indigo-soft); color: var(--indigo); }
+
+.tab-bar a.aktif {
+  background: var(--indigo);
+  color: #fff;
+}
+
+/* ---------- panels ---------- */
+.tab-panel[hidden] { display: none; }
+
+.tab-panel {
+  display: block;
+  animation: muncul 0.22s ease;
+}
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- generic controls ---------- */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.tombol:hover { filter: brightness(1.06); }
+.tombol:active { transform: translateY(1px); }
+.tombol:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.tombol-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-ghost:hover { border-color: #d8d2c4; color: var(--ink); }
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.field.kecil { margin-bottom: 0; }
+
+.kartu-sub {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.kaki {
+  margin-top: 36px;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+@media (max-width: 719px) {
+  .bungkus { padding: 20px 14px 44px; }
+  .tab-bar { border-radius: 16px; }
+  .tab-bar a { flex: 0 0 auto; }
+}

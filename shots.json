@@ -1,0 +1,17 @@
+{
+  "site": "Anggaran Kita",
+  "served_at": "http://127.0.0.1:8125/index.html",
+  "taken": "2026-11-28",
+  "browser": "headless Chromium 1148 (Playwright build), no sandbox, no GPU",
+  "seed": "localStorage cleared before capture, so every shot shows the seeded November 2026 couple",
+  "shots": [
+    { "file": "1-cover.png", "route": "index.html (#tab-ringkasan)", "viewport": { "width": 1280, "height": 1280, "scale": 1, "mobile": false },
+      "shows": "Cover: the tab bar, the hero card with sisa uang Rp 4.304.000, the Masuk/Keluar/Ditabung cards, the category ring chart with its eight-row legend and the three nearest bills." },
+    { "file": "2-kalkulator.png", "route": "index.html#tab-kalkulator, step 3", "viewport": { "width": 1280, "height": 1000, "scale": 1, "mobile": false },
+      "shows": "The wizard's result step after filling gaji 7.000.000 + tambahan 750.000 and three categories: total rencana Rp 6.450.000, sisa Rp 1.300.000, the income share and the verdict card 'masih aman'." },
+    { "file": "3-pengeluaran.png", "route": "index.html#tab-pengeluaran", "viewport": { "width": 1280, "height": 1280, "scale": 1, "mobile": false },
+      "shows": "The expense tracker: category chips, the quick-add row, the 16 seeded November entries with delete buttons and the running total Rp 2.446.000." },
+    { "file": "4-phone.png", "route": "index.html#tab-tagihan", "viewport": { "width": 390, "height": 844, "scale": 1, "mobile": true },
+      "shows": "Phone layout of the bills tab: stacked bill cards with countdown pills ('terlambat 8 hari', '2 hari lagi') and the 50-30-20 cards below; no horizontal scroll (scrollWidth 390)." }
+  ]
+}

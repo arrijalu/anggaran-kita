@@ -1,5 +1,6 @@
 // Build script: kumpulkan app/ dan screenshots/ ke folder keluaran, lalu tulis dossier.json.
 import { buildDossier } from './vendor/makefun-frontend.ts';
+import { writeFileSync } from 'node:fs';
 import { cp, mkdir, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,12 +36,13 @@ async function jalankan(): Promise<void> {
   await pastikanHalamanAda();
   await salinSumber();
 
-  await buildDossier(out, {
+  const dossier = await buildDossier(out, {
     text_max_bytes: 163840,
     screenshots: { max: 4, max_bytes: 262144 },
     app_max_files: 993,
     app_max_bytes: 16777216,
   });
+  writeFileSync(join(out, 'dossier.json'), dossier);
 
   console.log(`selesai: app/ dan screenshots/ disalin ke ${out}, dossier.json ditulis`);
 }

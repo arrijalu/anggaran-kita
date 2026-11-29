@@ -94,8 +94,8 @@ function isiDariState() {
   const inc = getIncome();
   const gaji = document.getElementById("gaji");
   const tambahan = document.getElementById("tambahan");
-  if (gaji && !gaji.value) gaji.value = String(inc.gaji ?? 0);
-  if (tambahan && !tambahan.value) tambahan.value = String(inc.tambahan ?? 0);
+  if (gaji) gaji.value = String(inc.gaji ?? 0);
+  if (tambahan) tambahan.value = String(inc.tambahan ?? 0);
 
   const budget = getBudget();
   document.querySelectorAll(".chip-input").forEach((inp) => {
